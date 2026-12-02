@@ -1,4 +1,3 @@
-# 4-BIT-RIPPLE-COUNTER
 
 **AIM:**
 
@@ -24,17 +23,61 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 **Procedure**
 
-/* write all the steps invloved */
+/*1.start a new project, and name it ripple_counter.
+
+2.Write Code: Create a new Verilog HDL File, write the 4-bit ripple counter code, and save it.
+
+3.Compile: Click Start Compilation and ensure there are zero errors.
+
+4.Create Waveform: Open a new Vector Waveform File (VWF) and insert the clk, reset, and q[3:0] pins.
+
+5.Set Inputs: Apply a toggling clock signal to clk and set reset to 0.
+
+6.Simulate: Click Run Functional Simulation to generate the output waveforms. */
 
 **PROGRAM**
 
 /* Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
 
- Developed by: RegisterNumber:
+ Developed by: Sairam V 
+ RegisterNumber:212225230237
+ 
 */
+```
+module ripcounter(clk,rst,t,A,B,C,D); 
+input clk,rst,t; 
+output A,B,C,D;
+wire A,B,C,D;
 
+TFlipFlop T0(D,clk,rst,t); 
+TFlipFlop T1(C,D,rst,t); 
+TFlipFlop T2(B,C,rst,t); 
+TFlipFlop T3(A,B,rst,t); 
+
+endmodule 
+
+
+
+module TFlipFlop(q,clk,rst,t); 
+input clk,rst,t; 
+output reg q;
+
+always @(posedge clk) 
+begin 
+    if(!rst)
+        q <= 0;
+    else
+        q <= (t ? ~q : q);
+end
+
+endmodule
+
+```
 **RTL LOGIC FOR 4 Bit Ripple Counter**
+<img width="1314" height="497" alt="image" src="https://github.com/user-attachments/assets/4f3cf0ea-e7c8-42b0-9a96-c7ce72991941" />
 
 **TIMING DIGRAMS FOR 4 Bit Ripple Counter**
+<img width="1534" height="517" alt="image" src="https://github.com/user-attachments/assets/dbe17500-7c15-4c2c-86aa-cb4ef9c9d8ef" />
 
-**RESULTS**
+## RESULTS
+The functional simulation verified that the 4-bit ripple counter works correctly.Counting Sequence: With every clock pulse, the output increments sequentially in binary from 0000 (0) to 1111 (15).Rollover: After reaching 1111, the counter automatically resets and rolls over back to 0000 on the next clock pulse.
