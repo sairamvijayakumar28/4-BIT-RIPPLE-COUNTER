@@ -22,7 +22,7 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 **Procedure**
 
-/*1.start a new project, and name it ripple_counter.
+1.start a new project, and name it ripple_counter.
 
 2.Write Code: Create a new Verilog HDL File, write the 4-bit ripple counter code, and save it.
 
@@ -32,7 +32,7 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 5.Set Inputs: Apply a toggling clock signal to clk and set reset to 0.
 
-6.Simulate: Click Run Functional Simulation to generate the output waveforms. */
+6.Simulate: Click Run Functional Simulation to generate the output waveforms. 
 
 **PROGRAM**
 
